@@ -10,24 +10,24 @@
 
 1. Clone the repository and enter it:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-markliff.git
-    cd vexy-markliff
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-markliff.git
+   cd vexy-markliff
+   ```
 
-2. Install the package in editable mode with the development and test extras:
+1. Install the package in editable mode with the development and test extras:
 
-    ```bash
-    uv pip install -e ".[dev,test]"
-    ```
+   ```bash
+   uv pip install -e ".[dev,test]"
+   ```
 
-    The `dev` extra installs `pre-commit`, `ruff`, `mypy`, `absolufy-imports`, `pyupgrade` and `isort`. The `test` extra installs `pytest`, `pytest-cov` and `coverage`.
+   The `dev` extra installs `pre-commit`, `ruff`, `mypy`, `absolufy-imports`, `pyupgrade` and `isort`. The `test` extra installs `pytest`, `pytest-cov` and `coverage`.
 
-3. Optionally install the Git hooks defined in `.pre-commit-config.yaml` (whitespace and YAML/TOML checks, `ruff`, `ruff-format`, `mypy`):
+1. Optionally install the Git hooks defined in `.pre-commit-config.yaml` (whitespace and YAML/TOML checks, `ruff`, `ruff-format`, `mypy`):
 
-    ```bash
-    pre-commit install
-    ```
+   ```bash
+   pre-commit install
+   ```
 
 ## Run the tests
 
@@ -69,19 +69,20 @@ The root `build.sh` builds the documentation, the package, or both:
 The documentation source is in `src_docs/md/`; the configuration is `src_docs/mkdocs.yml`. `docs/` holds the generated site that GitHub Pages serves, so do not edit it by hand.
 
 1. Edit or add Markdown files in `src_docs/md/`. Add new pages to the `nav` list in `src_docs/mkdocs.yml`.
-2. Preview the site:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+1. Preview the site:
 
-    The site is served at `http://127.0.0.1:8000`.
+   ```bash
+   src_docs/build.sh serve
+   ```
 
-3. Build it in strict mode, which fails on any warning such as a broken link:
+   The site is served at `http://127.0.0.1:8000`.
 
-    ```bash
-    src_docs/build.sh
-    ```
+1. Build it in strict mode, which fails on any warning such as a broken link:
+
+   ```bash
+   src_docs/build.sh
+   ```
 
 The `Docs` GitHub workflow runs the same build on every push to `main` that touches `src_docs/` and commits the result to `docs/`.
 

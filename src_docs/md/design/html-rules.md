@@ -1,7 +1,7 @@
 # HTML mapping rules
 
 !!! warning "Specification"
-    These rules describe the planned extractor. Version 1.3 extracts plain text nodes only; see [XLIFF output](../output-format.md).
+These rules describe the planned extractor. Version 1.3 extracts plain text nodes only; see [XLIFF output](../output-format.md).
 
 The rules decide, for every HTML5 element, whether it stays in the skeleton, becomes a `<unit>` or `<group>`, becomes an inline `<mrk>`, or becomes a `<ph>` placeholder. All of them rely on the Format Style attributes `fs:fs` and `fs:subFs` to remember the original element and its attributes.
 
@@ -206,53 +206,53 @@ Elements: `form`, `button`, `datalist`, `fieldset`, `input`, `label`, `legend`, 
 
 Most attributes are carried through `fs:subFs` untouched. A few carry text or localization instructions:
 
-| Attribute | Relevance |
-|---|---|
-| `lang` | Language of the content (BCP 47 tag); must change in the target |
-| `dir` | `ltr`, `rtl` or `auto`; matters for mixed-direction text |
-| `translate` | `yes` or `no`; maps to ITS Translate |
-| `title` | Tooltip text, often the expansion of an `<abbr>`; translatable |
-| `alt` | Text alternative of an image; translatable |
+| Attribute                                           | Relevance                                                            |
+| --------------------------------------------------- | -------------------------------------------------------------------- |
+| `lang`                                              | Language of the content (BCP 47 tag); must change in the target      |
+| `dir`                                               | `ltr`, `rtl` or `auto`; matters for mixed-direction text             |
+| `translate`                                         | `yes` or `no`; maps to ITS Translate                                 |
+| `title`                                             | Tooltip text, often the expansion of an `<abbr>`; translatable       |
+| `alt`                                               | Text alternative of an image; translatable                           |
 | `aria-label`, `aria-describedby`, `aria-labelledby` | Accessible names and descriptions; `aria-label` is translatable text |
-| `cite`, `datetime` | On `blockquote`, `q`, `del`, `ins`: source URL and ISO 8601 time |
-| `data-*` | Script data; not translatable |
+| `cite`, `datetime`                                  | On `blockquote`, `q`, `del`, `ins`: source URL and ISO 8601 time     |
+| `data-*`                                            | Script data; not translatable                                        |
 
 ## Element reference
 
-| Elements | Handling |
-|---|---|
-| `<!DOCTYPE>`, `html`, `head`, `body` | Skeleton; child text promoted to units |
-| `base`, `link`, `meta` | Skeleton; inline occurrences become `<ph>` |
-| `title` | Unit `fs:fs="title"`, placeholder in skeleton |
-| `style`, `script` | Skeleton only |
-| `noscript`, `template` | Skeleton; fallback text promoted |
-| `article`, `aside`, `main`, `nav`, `section` | Group or unit with `fs:fs` and attributes |
-| `header`, `footer`, `div` | Skeleton wrapper; text children promoted |
-| `figure`, `figcaption` | Figure as group or unit; caption as unit |
-| `details`, `summary`, `dialog` | Block kept with `fs:fs`; text children as units |
-| `fieldset`, `legend` | Fieldset as group; legend as unit |
-| `menu`, `ul`, `ol`, `li` | List group and item units |
-| `dl`, `dt`, `dd` | Definition-list group, term and definition units |
-| `p`, `address`, `blockquote`, `pre`, `caption` | Units; paragraphs split into sentences |
-| `h1`–`h6`, `hgroup` | Units; `hgroup` as wrapping group |
-| `span`, `mark`, `strong`, `em`, `i`, `b`, `u`, `small`, `s` | `<mrk>` |
-| `cite`, `q`, `dfn`, `abbr`, `var`, `code`, `kbd`, `samp` | `<mrk>` |
-| `time`, `data`, `output`, `label` | `<mrk>` with value attributes |
-| `sub`, `sup`, `bdi`, `bdo`, `ruby`, `rb`, `rt`, `rp`, `rtc` | `<mrk>` with direction and ruby data |
-| `del`, `ins` | `<mrk>` with change metadata |
-| `hr`, `br`, `wbr` | `<ph>` |
-| `table` and its parts | Preserved unit, or nested groups for cell-level work |
-| `colgroup`, `col` | Inside the preserved table markup |
-| `form` | Preserved unit; text children as units |
-| `button` | Unit |
-| `input`, `textarea`, `select`, `meter`, `progress` | Placeholders inside the form unit |
-| `option`, `optgroup`, `datalist` | Units for visible captions |
-| `img`, `picture`, `source`, `track` | `<ph>` inside media units |
-| `audio`, `video` | Units; sources and tracks as placeholders |
-| `map`, `area` | Map as unit; areas as placeholders |
-| `iframe`, `embed`, `object`, `param` | Unit with full markup |
-| `canvas`, `svg`, `math` | Preserved unit; internals untouched |
-| `slot`, custom elements | Structure kept; fallback text promoted; tag name in `fs:fs` |
+| Elements                                                    | Handling                                                    |
+| ----------------------------------------------------------- | ----------------------------------------------------------- |
+| `<!DOCTYPE>`, `html`, `head`, `body`                        | Skeleton; child text promoted to units                      |
+| `base`, `link`, `meta`                                      | Skeleton; inline occurrences become `<ph>`                  |
+| `title`                                                     | Unit `fs:fs="title"`, placeholder in skeleton               |
+| `style`, `script`                                           | Skeleton only                                               |
+| `noscript`, `template`                                      | Skeleton; fallback text promoted                            |
+| `article`, `aside`, `main`, `nav`, `section`                | Group or unit with `fs:fs` and attributes                   |
+| `header`, `footer`, `div`                                   | Skeleton wrapper; text children promoted                    |
+| `figure`, `figcaption`                                      | Figure as group or unit; caption as unit                    |
+| `details`, `summary`, `dialog`                              | Block kept with `fs:fs`; text children as units             |
+| `fieldset`, `legend`                                        | Fieldset as group; legend as unit                           |
+| `menu`, `ul`, `ol`, `li`                                    | List group and item units                                   |
+| `dl`, `dt`, `dd`                                            | Definition-list group, term and definition units            |
+| `p`, `address`, `blockquote`, `pre`, `caption`              | Units; paragraphs split into sentences                      |
+| `h1`–`h6`, `hgroup`                                         | Units; `hgroup` as wrapping group                           |
+| `span`, `mark`, `strong`, `em`, `i`, `b`, `u`, `small`, `s` | `<mrk>`                                                     |
+| `cite`, `q`, `dfn`, `abbr`, `var`, `code`, `kbd`, `samp`    | `<mrk>`                                                     |
+| `time`, `data`, `output`, `label`                           | `<mrk>` with value attributes                               |
+| `sub`, `sup`, `bdi`, `bdo`, `ruby`, `rb`, `rt`, `rp`, `rtc` | `<mrk>` with direction and ruby data                        |
+| `del`, `ins`                                                | `<mrk>` with change metadata                                |
+| `hr`, `br`, `wbr`                                           | `<ph>`                                                      |
+| `table` and its parts                                       | Preserved unit, or nested groups for cell-level work        |
+| `colgroup`, `col`                                           | Inside the preserved table markup                           |
+| `form`                                                      | Preserved unit; text children as units                      |
+| `button`                                                    | Unit                                                        |
+| `input`, `textarea`, `select`, `meter`, `progress`          | Placeholders inside the form unit                           |
+| `option`, `optgroup`, `datalist`                            | Units for visible captions                                  |
+| `img`, `picture`, `source`, `track`                         | `<ph>` inside media units                                   |
+| `audio`, `video`                                            | Units; sources and tracks as placeholders                   |
+| `map`, `area`                                               | Map as unit; areas as placeholders                          |
+| `iframe`, `embed`, `object`, `param`                        | Unit with full markup                                       |
+| `canvas`, `svg`, `math`                                     | Preserved unit; internals untouched                         |
+| `slot`, custom elements                                     | Structure kept; fallback text promoted; tag name in `fs:fs` |
 
 ## Validation checklist
 

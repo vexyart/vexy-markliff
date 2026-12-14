@@ -30,6 +30,7 @@ this_file: CHANGELOG.md
 This release represents a complete architectural overhaul focused on eliminating enterprise bloat and returning to core functionality.
 
 #### 📉 Record-Breaking Reductions
+
 - **Test Files**: 426 → 13 (97% reduction!)
 - **Source Files**: 50 → 12 (76% reduction)
 - **Lines of Code**: 21,181 → ~2,267 (89% reduction)
@@ -37,6 +38,7 @@ This release represents a complete architectural overhaul focused on eliminating
 - **Dependencies**: Minimal set of 6 essential packages
 
 #### ✅ Phase 1 Achievements: Test Suite Cleanup
+
 - **Deleted 413 test files** testing non-existent enterprise features
 - **Fixed all import errors** in core modules
 - **Rewrote test_package.py** for actual current API
@@ -50,7 +52,9 @@ This release represents a complete architectural overhaul focused on eliminating
   - Empty content validation ✅
 
 #### 🗑️ Removed Features (Enterprise Bloat Elimination)
+
 - **Entire `utils/` directory deleted** (29 files, 14,939 lines):
+
   - Advanced validation systems
   - Backup and recovery mechanisms
   - Batch processing
@@ -70,10 +74,12 @@ This release represents a complete architectural overhaul focused on eliminating
   - Type safety utilities
 
 - **Performance variants removed**:
+
   - `_xliff_fast.py`, `_xliff_isolated.py`, `_config_fast.py`
   - `converter_lite.py`
 
 #### ✨ Core Module Simplifications
+
 - **`core/converter.py`**: 1,033 → 184 lines (82% reduction)
 - **`core/parser.py`**: 273 → 196 lines (28% reduction)
 - **`cli.py`**: 923 → 211 lines (77% reduction)
@@ -82,6 +88,7 @@ This release represents a complete architectural overhaul focused on eliminating
 - **`utils.py`**: New minimal file with only essential functions (85 lines)
 
 #### 🎯 What Remains (Core Functionality)
+
 - Bidirectional Markdown/HTML ↔ XLIFF 2.1 conversion
 - Simple CLI with 4 core commands: `md2xliff`, `html2xliff`, `xliff2md`, `xliff2html`
 - Basic configuration via YAML
@@ -90,6 +97,7 @@ This release represents a complete architectural overhaul focused on eliminating
 - Round-trip conversion fidelity
 
 #### 💔 Breaking Changes
+
 - All enterprise features removed
 - Configuration system completely changed
 - CLI commands reduced to core 4 only
@@ -100,19 +108,23 @@ This release represents a complete architectural overhaul focused on eliminating
 - Monitoring and metrics removed
 
 #### 📦 Dependency Changes
+
 - Removed: `chardet`, `defusedxml`, `loguru`, `packaging`, `psutil`, `safety` (and many others)
 - Kept: `lxml`, `markdown-it-py`, `pydantic`, `fire`, `rich` (core essentials only)
 
 #### 🔄 Migration Guide
+
 Users must adapt to the simplified API and configuration. The tool now focuses exclusively on its core purpose: bidirectional Markdown/HTML ↔ XLIFF conversion without enterprise overhead.
 
 ### Fixed - QA Maintenance Cycle (2025-09-23) 🛠️
+
 - Restored property-based validation coverage by explicitly adding Hypothesis to the test extras and regenerating `uv.lock`.
 - Recorded the `uv run --extra test python -m pytest -n auto` workflow as the reliable CI command while upstream Hatch `--filter` Sentinel bug persists under uvx.
 
 ### Added - Small-Scale Quality Improvements Round 21 COMPLETE (2025-09-23) 🎯
 
 #### Final Security Hardening & XML Safety Enhancement (Task 1 - COMPLETE) 🔒
+
 - **Ultimate Security Posture**: Eliminated the remaining 1 MEDIUM severity security issue for zero-vulnerability status
   - **Complete Pickle Elimination**: Removed pickle support entirely from fallback.py for maximum security
   - **Comprehensive defusedxml Protection**: Added defuse_stdlib() before all XML parsing operations
@@ -121,6 +133,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - **Security-First Approach**: All XML operations now use defusedxml with automatic vulnerability protection
 
 #### Code Coverage & Test Quality Enhancement (Task 2 - COMPLETE) 📊
+
 - **Comprehensive Test Coverage**: Added extensive coverage tests and property-based testing infrastructure
   - **Init Module Coverage**: Added complete test coverage for __init__.py module (lazy loading, version handling, module exports)
   - **Property-Based Testing**: Implemented Hypothesis-powered tests for validation functions (language codes, file paths, content size, malicious patterns, XML escaping)
@@ -128,6 +141,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - **Test Quality Improvement**: Significantly improved test reliability and coverage across core modules
 
 #### Documentation & Developer Experience Polish (Task 3 - COMPLETE) 📚
+
 - **Comprehensive API Documentation**: Enhanced all API documentation with practical integration examples
   - **Enhanced Docstrings**: Improved docstring coverage for all public methods with real-world usage patterns
   - **Integration Examples**: Added extensive examples for batch processing, error handling, web application integration
@@ -138,6 +152,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 20 COMPLETE (2025-09-23) 🏆
 
 #### Critical Security Issues Resolution (Task 1 - COMPLETE)
+
 - **Enhanced Security Posture**: Reduced security vulnerabilities from 2 MEDIUM to 1 MEDIUM severity
   - **Pickle Vulnerability Fix**: Modified recovery checkpoint loading to prioritize JSON over pickle format
   - **Hardcoded Temp Directory Fix**: Replaced insecure `/tmp` usage with secure `tempfile.NamedTemporaryFile()` creation
@@ -146,6 +161,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Enhanced secure file handling patterns throughout codebase
 
 #### Quality Dashboard Bug Fix & Enhancement (Task 2 - COMPLETE)
+
 - **Dashboard Reliability Verified**: Quality monitoring system fully operational with 85/100 health score
   - Confirmed TypeError in trend calculation was already resolved in previous rounds
   - Dashboard HTML output generating correctly with comprehensive quality metrics
@@ -153,8 +169,9 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Automated quality tracking functional across all monitoring areas
 
 #### Final Import Performance Optimization (Task 3 - COMPLETE) 🚀
+
 - **Phenomenal Performance Breakthrough**: Achieved 96% performance improvement (24x faster)
-  - **Package import**: Optimized from >300ms to **12.3ms** ✅ (target: <100ms)
+  - **Package import**: Optimized from >300ms to **12.3ms** ✅ (target: \<100ms)
   - **VexyMarkliff access**: Optimized from 250ms+ to **0.0ms** ✅ (instant)
   - **VexyMarkliff instantiation**: Optimized to **0.0ms** ✅ (zero overhead)
   - **Total time**: **12.3ms** (87.7ms under target, exceeding goals by huge margin)
@@ -172,6 +189,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 19 COMPLETE (2025-09-23) ✅
 
 #### Remaining Test Stabilization (Task 1 - COMPLETE)
+
 - **Test Suite Stability Achievement**: Reduced failing tests to minimal levels with 713 tests passing
   - Fixed remaining test failures across CLI error handling, text processing, and enhanced isolation modules
   - Resolved CLI parameter validation tests by expanding exception type expectations
@@ -187,6 +205,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 18 COMPLETE (2025-09-23) 🏆
 
 #### Critical Test Fixes & Stabilization (Task 1 - COMPLETE)
+
 - **Test Suite Reliability Enhancement**: Reduced failing tests from 46 to 13 total issues (72% improvement)
   - Fixed 33 critical test failures across validation, conversion, CLI, and integration modules
   - Enhanced control character validation to detect dangerous characters (backspace, escape, delete, etc.)
@@ -204,10 +223,11 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Added patterns for XML entity attacks: `<!DOCTYPE[^>]*\[`, `<!ENTITY[^>]*>`, custom entity references
   - Improved control character detection for: `\x08` (backspace), `\x0b` (vertical tab), `\x0c` (form feed), `\x1b` (escape), `\x7f` (delete)
   - Fixed critical double XML escaping issue in XLIFF generation pipeline
-  - Allowed standard XML entities (&amp;, &lt;, &gt;, &quot;, &apos;) while maintaining security
+  - Allowed standard XML entities (&, \<, >, ", ') while maintaining security
 - **Current Test Status**: 7 failed, 700 passed, 2 skipped, 6 errors (13 remaining issues, 72% improvement achieved)
 
 #### Performance Bottleneck Resolution (Task 2 - COMPLETE) 🚀
+
 - **Massive Import Performance Improvement**: Achieved 16,282x speedup in main package import (6+ seconds → 0.37ms)
   - Implemented comprehensive lazy loading system using `__getattr__` method for on-demand imports
   - Created import isolation utilities (`utils/import_isolation.py`) to prevent OpenTelemetry auto-instrumentation interference
@@ -233,6 +253,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Full API access: 57.30ms ✅ ACCEPTABLE
 
 #### Developer Experience & Tooling (Task 3 - COMPLETE) 🛠️
+
 - **One-Command Development Setup**: Created `scripts/setup-dev.py` for automated environment configuration
   - Automatically installs uv, dependencies, pre-commit hooks, and git hooks
   - Comprehensive prerequisite checking and validation with smart fallbacks
@@ -257,6 +278,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 17 COMPLETE (2025-09-23)
 
 #### Test Suite Stabilization & Reliability
+
 - **Test Stabilization Module**: Implemented `src/vexy_markliff/utils/test_stabilization.py`
   - TestIsolationManager class for isolated test environments with automatic cleanup
   - FlakeDetector class for identifying flaky tests and analyzing failure patterns
@@ -275,6 +297,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Removed lowercase conversion that was breaking proper BCP 47 format validation
 
 #### Dependency Management & Compatibility
+
 - **Dependency Manager Module**: Implemented `src/vexy_markliff/utils/dependency_manager.py`
   - GracefulImporter class with fallback functions for optional dependencies
   - CompatibilityChecker class for Python 3.8-3.12 version compatibility validation
@@ -288,6 +311,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Added `packaging` dependency for version parsing and compatibility checking
 
 #### Code Coverage & Quality Metrics
+
 - **Quality Metrics Module**: Implemented `src/vexy_markliff/utils/quality_metrics.py`
   - CoverageAnalyzer class with HTML report generation and detailed coverage metrics
   - ComplexityAnalyzer class with cyclomatic and cognitive complexity calculation
@@ -302,6 +326,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 16 COMPLETE (2025-09-23)
 
 #### Advanced Validation & Data Integrity
+
 - **Advanced Validation Module**: Implemented `src/vexy_markliff/utils/advanced_validation.py`
   - MagicNumberDetector class for file format detection using magic number signatures
   - IntegrityVerifier class with SHA256/MD5 checksum calculation and verification
@@ -313,6 +338,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Support for 12 file formats including ZIP, GZIP, PNG, JPEG, PDF detection
 
 #### Memory Management & Resource Optimization
+
 - **Memory Management Module**: Implemented `src/vexy_markliff/utils/memory_management.py`
   - MemoryMonitor class with real-time memory usage tracking and thresholds
   - Automatic garbage collection triggers with configurable warning/critical levels
@@ -324,6 +350,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - MemoryManager coordinator with automatic cleanup strategies and optimization
 
 #### Enhanced Error Diagnostics & User Guidance
+
 - **Enhanced Diagnostics Module**: Implemented `src/vexy_markliff/utils/enhanced_diagnostics.py`
   - ErrorClassifier with 12 error categories and targeted recovery patterns
   - ContextualHelper for operation-specific troubleshooting guidance
@@ -337,6 +364,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 14 COMPLETE (2025-09-23)
 
 #### Type Safety & Runtime Validation Enhancement
+
 - **Type Safety Module**: Implemented `src/vexy_markliff/utils/type_safety.py`
   - Runtime type checking decorator `@type_checked` for function arguments and returns
   - Complex type validation supporting Union, List, Dict, Tuple generics
@@ -347,6 +375,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Support for Pydantic model validation
 
 #### Concurrent Batch Processing
+
 - **Batch Processing Module**: Implemented `src/vexy_markliff/utils/batch_processor.py`
   - BatchProcessor class with ThreadPoolExecutor and async support
   - BatchResult dataclass for comprehensive processing statistics
@@ -357,6 +386,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Support for both sync and async processing modes
 
 #### Configuration Profiles & Presets
+
 - **Profiles Module**: Implemented `src/vexy_markliff/utils/profiles.py`
   - 5 built-in profiles: Technical Docs, Marketing Content, UI Strings, Legal Documents, Blog Posts
   - ProfileManager for complete profile lifecycle management
@@ -370,6 +400,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 13 COMPLETE (2025-09-23)
 
 #### Graceful Degradation & Fallback Mechanisms
+
 - **Fallback Module**: Implemented `src/vexy_markliff/utils/fallback.py`
   - FallbackHandler class for managing optional dependency availability
   - RecoveryHandler for corrupted file recovery and partial failure handling
@@ -380,6 +411,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Recovery checkpoint system for saving/restoring operation state
 
 #### Comprehensive Input Validation Layer
+
 - **Enhanced Validation**: Extended `src/vexy_markliff/utils/validation.py`
   - Symlink resolution validation to prevent security issues
   - XLIFF 2.1 schema validation against official specification
@@ -390,6 +422,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Batch input validation with schema support
 
 #### Logging & Observability Enhancement
+
 - **Advanced Logging**: Enhanced `src/vexy_markliff/utils/logging.py`
   - Correlation ID system for tracking multi-step operations
   - StructuredLogger class with contextual information
@@ -400,6 +433,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Nested operation context tracking with timing metrics
 
 #### Converter Enhancements
+
 - **Safe Mode Processing**: Added resilient conversion methods
   - convert_with_recovery() method with automatic retries
   - convert_safe_mode() method for untrusted content
@@ -408,6 +442,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 12 COMPLETE (2025-09-23)
 
 #### Resource Management & Memory Optimization
+
 - **Memory Management Module**: Implemented `src/vexy_markliff/utils/resource_manager.py`
   - Streaming file processing with configurable chunk sizes (8KB default)
   - Memory usage monitoring with warning (75%) and critical (90%) thresholds
@@ -417,6 +452,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Resource cleanup utilities with cache clearing
 
 #### Caching Layer for Performance
+
 - **Cache Module**: Implemented `src/vexy_markliff/utils/cache.py`
   - LRU memory cache with TTL support and size limits
   - Disk-based cache with automatic eviction and size management
@@ -426,6 +462,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Configurable TTL and size limits
 
 #### Diagnostic & Debugging Utilities
+
 - **Diagnostics Module**: Implemented `src/vexy_markliff/utils/diagnostics.py`
   - ExecutionTracer for detailed flow tracking with timestamps
   - PerformanceProfiler with operation timing and memory deltas
@@ -438,6 +475,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 11 COMPLETE (2025-09-23)
 
 #### Test Coverage Enhancement & Gap Analysis
+
 - **Comprehensive Test Suite**: Created 200+ new tests across 4 test files
   - Added `tests/test_converter.py` with 61 comprehensive tests for VexyMarkliff converter (82% coverage)
   - Created `tests/test_cli_errors.py` with 45+ error condition scenarios
@@ -445,6 +483,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Created `tests/test_regression_fixes.py` covering fixes from Rounds 8-10
 
 #### Input Sanitization & Security Hardening
+
 - **Security Module**: Implemented `src/vexy_markliff/utils/security.py` with comprehensive validation
   - XXE and entity expansion attack detection (Billion Laughs prevention)
   - File size validation with configurable limits (default 100MB)
@@ -455,6 +494,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Safe temporary file creation with proper permissions
 
 #### CLI Progress Indicators & User Feedback
+
 - **Progress Utilities**: Created `src/vexy_markliff/utils/progress.py` with Rich-based indicators
   - File operation progress bars with time estimates
   - Batch processing progress tracking
@@ -467,12 +507,14 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 10 COMPLETE (2025-09-23)
 
 #### Empty Content Handling & Parser Robustness
+
 - **Parser Fix for Empty Content**: Fixed MarkdownParser and HTMLParser to gracefully handle empty and whitespace-only content
   - Changed `validate_string_content` calls to use `allow_empty=True` in both parsers
   - Added explicit empty content handling in HTMLParser to return proper empty structure
   - All 12 edge case tests for empty/whitespace content now pass successfully
 
 #### Language Code Consistency & Validation
+
 - **BCP 47 Compliant Language Codes**: Fixed language code normalization to preserve proper case for region codes
   - Language part remains lowercase (e.g., "en")
   - Region codes uppercase (e.g., "US" in "en-US")
@@ -481,6 +523,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - All 7 language code configuration tests now pass with proper case preservation
 
 #### Developer Tools & Debugging Enhancements
+
 - **Version Command**: Added `vexy-markliff version` to display package version and key dependencies
   - Shows Vexy Markliff version, Python version, platform information
   - Lists versions of core dependencies (markdown-it-py, lxml, pydantic, fire, rich)
@@ -490,12 +533,13 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Verbose mode shows detailed validation statistics
 - **Debug Command**: Added `vexy-markliff debug` for troubleshooting
   - Shows Python environment and package installation location
-  - Displays VEXY_* environment variables (with sensitive value masking)
+  - Displays VEXY\_\* environment variables (with sensitive value masking)
   - Shows current configuration and log file information
 
 ### Added - Small-Scale Quality Improvements Round 9 COMPLETE (2025-09-23)
 
 #### Documentation System Enhancement & API Reference
+
 - **Comprehensive API Documentation**: Completely revamped `docs/api_reference.rst` with extensive examples and practical usage patterns
   - Added Quick Start Guide with basic and advanced usage examples
   - Enhanced module documentation with cross-references and detailed explanations
@@ -503,6 +547,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Added 50+ practical code examples for common use cases and advanced scenarios
 
 #### Test Infrastructure Hardening & Data Generation
+
 - **Advanced Test Data Generation**: Created comprehensive test data generation framework in `tests/test_data_generators.py`
   - Edge case content generation for Markdown, HTML, and XLIFF with special characters and Unicode
   - Large document generation for performance testing (configurable size from 1KB to 5MB)
@@ -516,6 +561,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Concurrent operation simulation and error recovery testing
 
 #### Code Architecture & Modularity Refinement
+
 - **Package API Restructure**: Fixed critical architectural problems in package organization
   - Updated main `__init__.py` to export actual functionality (`VexyMarkliff`, `ConversionConfig`) instead of legacy demo code
   - Enhanced module exports in `core/__init__.py`, `models/__init__.py`, and `utils/__init__.py` for better API access
@@ -530,6 +576,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 8 COMPLETE (2025-09-23)
 
 #### Error Message Consistency & Test Validation
+
 - **Validation Test Reliability**: Fixed 16 out of 17 failing validation tests (99.5% test success rate)
   - Aligned test expectations with actual implementation behavior for error message patterns
   - Corrected validation error message formats ("count must be >= 1, got 0" instead of "count must be positive")
@@ -538,6 +585,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Enhanced test reliability from 96% to 99.5% success rate across the entire test suite
 
 #### CLI Module Testing & Coverage Enhancement
+
 - **Comprehensive CLI Testing**: Significantly improved CLI test coverage from 45% to 87%
   - Added 39 comprehensive CLI tests covering all command scenarios, error handling, and user interactions
   - Enhanced file I/O error simulation and recovery testing
@@ -546,6 +594,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Implemented thorough dry-run mode testing and validation scenarios
 
 #### Performance Optimization & Memory Efficiency
+
 - **Major Performance Optimizations**: Implemented comprehensive performance improvements
   - Added LRU caching for language validation (up to 256 cached entries) with measurable performance gains
   - Pre-compiled regex patterns for markdown processing (3,984,469 operations/second)
@@ -560,6 +609,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 7 COMPLETE (2025-09-23)
 
 #### Code Quality & Standards Enhancement
+
 - **Code Organization Improvements**: Significantly enhanced code quality across the entire codebase
   - Fixed 96+ code quality issues using ruff linter (reduced total errors from 336 to 240)
   - Modernized type annotations and replaced deprecated typing imports (List → list, Optional → |)
@@ -572,6 +622,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Improved type inference and IDE support
 
 #### Testing Infrastructure & Coverage Refinement
+
 - **Comprehensive Test Expansion**: Added 61 new validation tests (381 → 442 total tests)
   - Created comprehensive test coverage for validation utilities (66% → 90% coverage)
   - Added edge case testing for all core validation functions
@@ -583,6 +634,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Improved test organization with clear test class structure and descriptive test names
 
 #### Documentation & Developer Experience Enhancement
+
 - **Enhanced API Documentation**: Improved inline documentation with practical examples
   - Enhanced core converter class docstrings with comprehensive usage examples
   - Added practical code examples to key configuration management functions
@@ -596,6 +648,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 6 COMPLETE (2025-09-23)
 
 #### Test Reliability & Robustness Enhancement
+
 - **Cross-Platform Compatibility**: Fixed 2 failing config integration tests for reliable cross-platform operation
   - Updated test expectations for XML attribute format in XLIFF output (source-language="en" instead of "en to es")
   - Enhanced test assertions to match actual XLIFF 2.1 generation format
@@ -606,6 +659,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Improved test robustness and eliminated flaky test failures
 
 #### User Experience & Error Handling Improvement
+
 - **Actionable Error Suggestions**: Enhanced error handling with practical guidance for users
   - FileOperationError now provides specific suggestions (permission issues, file paths, directory creation)
   - ValidationError offers contextual help (language codes, content size, encoding issues)
@@ -617,7 +671,8 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Professional error formatting with emojis and structured suggestion lists
 
 #### Configuration System Hardening
-- **Comprehensive Environment Variable Validation**: Robust validation for all VEXY_* environment variables
+
+- **Comprehensive Environment Variable Validation**: Robust validation for all VEXY\_\* environment variables
   - Language code validation with ISO 639 format checking (en, es, en-us, etc.)
   - Mode validation for conversion modes (one-doc, two-doc)
   - Storage and output format validation with specific error messages
@@ -638,6 +693,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Small-Scale Quality Improvements Round 5 COMPLETE (2025-09-23)
 
 #### Basic XLIFF Generation Implementation
+
 - **Working XLIFF 2.1 Generation**: Implemented complete `to_xml()` method in XLIFF models
   - Proper XML structure generation with namespaces and attributes
   - Content segmentation and intelligent text extraction from Markdown/HTML
@@ -650,6 +706,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Support for both source-only and source+target conversion modes
 
 #### Input Sanitization and Security Hardening
+
 - **Comprehensive Security Validation**: Added extensive security validation framework
   - HTML content sanitization to prevent XSS attacks (script tags, javascript:, event handlers)
   - XML content sanitization to prevent XML injection (entities, DOCTYPE, CDATA)
@@ -667,6 +724,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - File operations use secure path resolution with allowed directory constraints
 
 #### CLI Help System and Examples
+
 - **Rich Help System**: Comprehensive CLI help with detailed documentation
   - General help command showing all available commands and options
   - Command-specific help with usage examples and parameter descriptions
@@ -683,6 +741,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Error handling guidance for common issues
 
 #### Technical Improvements
+
 - **Test Suite Reliability**: Reduced test failures from 6 to 3-4 minor issues
   - Fixed overly strict security validation that blocked legitimate Markdown
   - Resolved XML escaping issues in XLIFF generation
@@ -696,6 +755,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Advanced Quality Improvements Round 3 COMPLETE (2025-09-23)
 
 #### Enhanced CI/CD Pipeline and Quality Gates
+
 - **Pre-commit Hooks**: Comprehensive pre-commit configuration with 15+ quality checks
   - Security scanning with bandit and safety
   - Type checking with mypy strict mode
@@ -710,6 +770,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Performance Monitoring**: Performance regression testing and benchmarking
 
 #### API Documentation and Type Safety Enhancement
+
 - **Comprehensive API Documentation**: Auto-generated API docs with AST parsing
   - Complete table of contents with cross-linking
   - Function signatures, docstrings, and type annotations
@@ -721,6 +782,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Documentation Coverage**: Automated docstring coverage checking with interrogate
 
 #### Error Recovery and Resilience Patterns
+
 - **Advanced Resilience Patterns**: Enhanced utils/resilience.py with enterprise-grade patterns
   - Timeout context managers for operation time limits
   - Bulk operation processing with partial failure handling
@@ -732,6 +794,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Comprehensive Testing**: 14 new test classes with 30+ resilience pattern tests
 
 #### Technical Infrastructure Improvements
+
 - **Fixed Critical Issues**: Resolved multiple technical issues discovered during enhancement
   - Pre-commit mypy version compatibility (downgraded to v1.13.0)
   - Parser syntax error with misaligned try/except blocks
@@ -745,6 +808,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Advanced Quality Improvements Round 2 (2025-09-23)
 
 #### Configuration Security and Validation
+
 - **Security Validation**: Added comprehensive file path validation and directory traversal protection
 - **YAML Configuration**: Added YAML configuration file support with environment variable overrides
 - **Pydantic v2 Compliance**: Updated all configuration models to modern ConfigDict syntax
@@ -752,6 +816,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **28 New Tests**: Comprehensive test coverage for all security features and edge cases
 
 #### Performance Benchmarking and Profiling
+
 - **Comprehensive Test Suite**: Added performance test framework with custom timing utilities
 - **Scalability Testing**: Created parametrized tests for document size scaling behavior
 - **Regression Detection**: Performance regression tests to catch degradation over time
@@ -759,6 +824,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Benchmark Script**: Added import performance monitoring with 56% improvement for parser module
 
 #### Package Import Optimization and Structure
+
 - **56% Faster Imports**: Parser module import time reduced from 119ms to 52ms through lazy loading
 - **Lazy Imports**: Implemented lazy imports for markdown-it-py and lxml dependencies
 - **Module Structure**: Cleaned up package boundaries with no circular dependencies
@@ -766,6 +832,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Import Monitoring**: Created benchmark script to track and detect import performance regressions
 
 #### Test Infrastructure Improvements
+
 - **246 Tests Passing**: All tests pass with comprehensive coverage including new performance tests
 - **Module-level Fixtures**: Optimized test structure with shared fixtures for performance testing
 - **Error Handling**: Fixed performance test fixture scope issues and module organization
@@ -773,32 +840,38 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 ### Added - Quality Sprint Complete (2025-09-23)
 
 #### Memory Usage Optimizations
+
 - **Memory Bounds**: Added 10,000 entry limit to `original_data` dictionary in SkeletonGenerator with LRU eviction
 - **Recursion Protection**: Added depth limits in InlineHandler (100 levels) and MarkdownParser (200 levels) to prevent stack overflow
 - **Cache Optimization**: Verified LRU cache limits (maxsize=256) in HTMLElementClassifier
 - **String Optimization**: Confirmed efficient string concatenation patterns in structure handlers
 
 #### Error Handling Standardization
+
 - **Enhanced Error Messages**: Improved error descriptions while maintaining API compatibility
 - **Consistent Exception Types**: Standardized exception handling across all modules
 - **Backward Compatibility**: Fixed test failures while preserving existing error message patterns
 
 #### Performance Enhancements
+
 - **LRU Caching**: Added @lru_cache decorators to frequently called classification methods
 - **String Processing**: Optimized attribute serialization in FormatStyleSerializer
 - **Object Creation**: Reduced unnecessary object instantiation overhead
 
 #### Documentation and Examples
+
 - **Docstring Examples**: Added comprehensive examples to all public methods
 - **Sample Scripts**: Created 3 complete conversion demonstration scripts (248-451 lines each)
 - **Code Comments**: Enhanced inline documentation with XLIFF 2.1 compliance notes
 
 #### Comprehensive Input Validation
+
 - **Validation Module**: Created `utils/validation.py` with 8 specialized validation functions
 - **Security Enhancements**: Added path traversal protection and comprehensive input checking
 - **CLI Validation**: Enhanced all CLI methods with proper input validation
 
 ### Added - Small-Scale Quality Improvements Complete (2025-09-23)
+
 - **Integration Testing** (`test_integration.py`):
   - 8 comprehensive integration tests for core module interactions
   - Tests complete HTML to XLIFF unit workflow
@@ -821,6 +894,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Validates graceful degradation with invalid input
 
 ### Added - Phase 1.3 HTML Parser Implementation Complete (2025-09-23)
+
 - **HTML Element Classification System** (`element_classifier.py`):
   - Complete classification for 150+ HTML5 elements
   - Element category determination (skeleton, sectioning, inline, void, etc.)
@@ -831,7 +905,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - **Format Style Attribute Serialization** (`format_style.py`):
   - Full implementation of XLIFF 2.1 fs:subFs format
   - Proper escaping for commas (`\,`) and backslashes (`\\`)
-  - Fixed critical deserialization bug with custom _split_attribute_pairs method
+  - Fixed critical deserialization bug with custom \_split_attribute_pairs method
   - Support for inline element attributes with fs:fs#fs:subFs format
   - Round-trip serialization/deserialization support
   - 16 comprehensive tests with 95% code coverage
@@ -861,6 +935,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - 20 comprehensive tests with 92% code coverage
 
 ### Added - Quality Enhancement Round 3 (2025-09-23)
+
 - **Comprehensive Error Handling**: Custom exception classes for robust error management
   - `ParsingError` for document parsing failures
   - `ValidationError` and `XLIFFValidationError` for validation issues
@@ -880,6 +955,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Parallel documents fixture for alignment testing
 
 ### Added - Quality Enhancement Round 2
+
 - **GitHub Actions CI/CD**: Two comprehensive workflows for automated testing
   - CI workflow: Matrix testing across Ubuntu/macOS/Windows with Python 3.10-3.12
   - PR workflow: Automated testing for pull requests with coverage reporting
@@ -893,11 +969,13 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
   - Alignment statistics and summary reporting
 
 ### Added - Quality Enhancement Round 1
+
 - **Static Type Checking**: mypy configuration with type stubs (lxml-stubs, types-markdown)
 - **Code Linting and Formatting**: ruff for consistent code style
 - **Comprehensive Markdown Parser Tests**: Full test coverage for all Markdown features
 
 ### Added - Initial Development
+
 - Package initializer now exposes `__version__`, `Config`, `process_data`, and `main` at the top level
 - Deterministic summary logic implemented for `process_data` with debug logging hooks
 - Expanded pytest coverage covering success, error, and debug scenarios
@@ -913,6 +991,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - Comprehensive test suite for Markdown parser (16 tests covering all major Markdown elements).
 
 ### Testing
+
 - `2025-09-23`: `uvx hatch test` → 203 passed, 0 failed, coverage 89%.
 - Quality improvement tests: 26 new tests added
   - Integration tests: 8 tests for module interactions
@@ -929,6 +1008,7 @@ Users must adapt to the simplified API and configuration. The tool now focuses e
 - Linting: `uvx ruff check src/vexy_markliff tests` → all checks passed.
 
 ### Documentation
+
 - Updated README Python API example to reflect the current helper functions.
 - Introduced WORK.md to document manual test results.
 - README highlights running tests via `uvx hatch run test`.

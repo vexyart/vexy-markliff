@@ -33,16 +33,16 @@ That output comes from this Markdown:
 This is **bold** text. Second sentence.
 ```
 
-| Element or attribute | Value |
-|---|---|
-| `xliff/@version` | Always `2.1` |
-| `xliff/@xmlns` | `urn:oasis:names:tc:xliff:document:2.1` |
-| `file/@id` | Always `file_1` (one file per document) |
-| `file/@source-language`, `file/@target-language` | The language codes you passed |
-| `trans-unit/@id` | `unit_1`, `unit_2`, … in document order |
-| `trans-unit/@state` | `new` for freshly extracted units |
-| `source` | One text node from the input, whitespace collapsed |
-| `target` | Written only when a unit has non-empty target text |
+| Element or attribute                             | Value                                              |
+| ------------------------------------------------ | -------------------------------------------------- |
+| `xliff/@version`                                 | Always `2.1`                                       |
+| `xliff/@xmlns`                                   | `urn:oasis:names:tc:xliff:document:2.1`            |
+| `file/@id`                                       | Always `file_1` (one file per document)            |
+| `file/@source-language`, `file/@target-language` | The language codes you passed                      |
+| `trans-unit/@id`                                 | `unit_1`, `unit_2`, … in document order            |
+| `trans-unit/@state`                              | `new` for freshly extracted units                  |
+| `source`                                         | One text node from the input, whitespace collapsed |
+| `target`                                         | Written only when a unit has non-empty target text |
 
 ## How units are cut
 

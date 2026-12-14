@@ -4,12 +4,12 @@ The design builds on a few third-party libraries and specifications. This page r
 
 ## Specifications
 
-| Specification | Relevance |
-|---|---|
+| Specification                                              | Relevance                                                                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | OASIS XLIFF Version 2.1 (OASIS Standard, 13 February 2018) | Target format: core elements, inline codes, Format Style module, ITS integration. Core namespace `urn:oasis:names:tc:xliff:document:2.0`. |
-| W3C Internationalization Tag Set (ITS) 2.0 | Localization metadata in HTML (`translate`, notes, terminology), mapped into XLIFF 2.1 |
-| Unicode Standard Annex #29 | Default sentence boundaries; see [Sentence segmentation](segmentation.md) |
-| CommonMark | The Markdown dialect `markdown-it-py` implements |
+| W3C Internationalization Tag Set (ITS) 2.0                 | Localization metadata in HTML (`translate`, notes, terminology), mapped into XLIFF 2.1                                                    |
+| Unicode Standard Annex #29                                 | Default sentence boundaries; see [Sentence segmentation](segmentation.md)                                                                 |
+| CommonMark                                                 | The Markdown dialect `markdown-it-py` implements                                                                                          |
 
 ## markdown-it-py
 
@@ -31,15 +31,15 @@ html = md.render(text)
 
 The companion package for `markdown-it-py` extensions. The design plans to use these (not yet a dependency):
 
-| Plugin | Adds |
-|---|---|
-| Front matter | YAML or TOML metadata block at the start of the document |
-| Footnotes | Reference and inline footnotes |
-| Definition lists | Pandoc-style term/definition lists |
-| Task lists | `[ ]` and `[x]` checkboxes in list items |
-| Attributes | `{#id .class}` attributes on elements |
-| Containers, colon fences | Custom fenced blocks |
-| Heading anchors | `id` attributes on headings |
+| Plugin                   | Adds                                                     |
+| ------------------------ | -------------------------------------------------------- |
+| Front matter             | YAML or TOML metadata block at the start of the document |
+| Footnotes                | Reference and inline footnotes                           |
+| Definition lists         | Pandoc-style term/definition lists                       |
+| Task lists               | `[ ]` and `[x]` checkboxes in list items                 |
+| Attributes               | `{#id .class}` attributes on elements                    |
+| Containers, colon fences | Custom fenced blocks                                     |
+| Heading anchors          | `id` attributes on headings                              |
 
 ## lxml
 
@@ -61,11 +61,11 @@ for unit in root.iterfind(".//x:unit", ns):
 
 A Python toolkit with converters between localization formats and quality checks. It is useful next to `vexy-markliff` when a translation vendor needs a different format:
 
-| Task | Command |
-|---|---|
-| PO to XLIFF | `po2xliff messages.de.po messages.de.xlf` |
-| XLIFF to PO | `xliff2po messages.de.xlf messages.de.po` |
-| Markdown to a PO template | `md2po README.md README.pot` |
+| Task                      | Command                                   |
+| ------------------------- | ----------------------------------------- |
+| PO to XLIFF               | `po2xliff messages.de.po messages.de.xlf` |
+| XLIFF to PO               | `xliff2po messages.de.xlf messages.de.po` |
+| Markdown to a PO template | `md2po README.md README.pot`              |
 
 ## Other formats
 

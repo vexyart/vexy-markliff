@@ -1,33 +1,33 @@
 # Markdown mapping rules
 
 !!! warning "Specification"
-    These rules describe the planned behaviour. Version 1.3 renders Markdown to HTML and extracts plain text nodes; it records no round-trip metadata.
+These rules describe the planned behaviour. Version 1.3 renders Markdown to HTML and extracts plain text nodes; it records no round-trip metadata.
 
 Markdown is never mapped to XLIFF directly. It is rendered to HTML first, and the HTML goes through the [HTML mapping rules](html-rules.md). This keeps one set of extraction rules for both input formats. What Markdown adds is metadata: the information needed to write Markdown, not just HTML, after translation.
 
 ## Pipeline
 
 1. **Parse.** `markdown-it-py` turns the Markdown into a token stream.
-2. **Render.** The tokens are rendered to deterministic HTML5.
-3. **Extract.** The HTML rules produce units, groups, markers and placeholders.
-4. **Record hints.** Markdown-specific details are stored on each unit so the merger can rebuild the original syntax.
+1. **Render.** The tokens are rendered to deterministic HTML5.
+1. **Extract.** The HTML rules produce units, groups, markers and placeholders.
+1. **Record hints.** Markdown-specific details are stored on each unit so the merger can rebuild the original syntax.
 
 Version 1.3 performs steps 1 and 2 with the CommonMark preset plus the `table` and `strikethrough` rules, and with raw HTML enabled.
 
 ## Block constructs
 
-| Markdown | HTML | XLIFF |
-|---|---|---|
-| Headings `#` to `######` | `<h1>`–`<h6>` | `<unit fs:fs="hN">` |
-| Paragraphs | `<p>` | One unit per paragraph, one segment per sentence |
-| Block quotes `>` | `<blockquote>` with `<p>` | `<group fs:fs="blockquote">` around paragraph units |
-| Lists `-`, `*`, `1.` | `<ul>`/`<ol>` with `<li>` | `<group fs:fs="ul">` or `"ol"` with `<unit fs:fs="li">`; `start` and `type` kept |
-| Definition lists (plugin) | `<dl>`, `<dt>`, `<dd>` | As HTML definition lists |
-| Fenced code | `<pre><code>` | `<unit fs:fs="pre" xml:space="preserve">`, content verbatim |
-| Thematic break `---`, `***`, `___` | `<hr>` | `<ph>` with `<originalData>` |
-| Tables (extension) | `<table>` | Preserved unit unless cell-level translation is needed |
-| Footnotes (plugin) | Footnote section and back links | Groups and units mirroring the HTML; links as `<mrk>` |
-| Front matter (plugin) | Not rendered | Kept verbatim in metadata; not translated |
+| Markdown                           | HTML                            | XLIFF                                                                            |
+| ---------------------------------- | ------------------------------- | -------------------------------------------------------------------------------- |
+| Headings `#` to `######`           | `<h1>`–`<h6>`                   | `<unit fs:fs="hN">`                                                              |
+| Paragraphs                         | `<p>`                           | One unit per paragraph, one segment per sentence                                 |
+| Block quotes `>`                   | `<blockquote>` with `<p>`       | `<group fs:fs="blockquote">` around paragraph units                              |
+| Lists `-`, `*`, `1.`               | `<ul>`/`<ol>` with `<li>`       | `<group fs:fs="ul">` or `"ol"` with `<unit fs:fs="li">`; `start` and `type` kept |
+| Definition lists (plugin)          | `<dl>`, `<dt>`, `<dd>`          | As HTML definition lists                                                         |
+| Fenced code                        | `<pre><code>`                   | `<unit fs:fs="pre" xml:space="preserve">`, content verbatim                      |
+| Thematic break `---`, `***`, `___` | `<hr>`                          | `<ph>` with `<originalData>`                                                     |
+| Tables (extension)                 | `<table>`                       | Preserved unit unless cell-level translation is needed                           |
+| Footnotes (plugin)                 | Footnote section and back links | Groups and units mirroring the HTML; links as `<mrk>`                            |
+| Front matter (plugin)              | Not rendered                    | Kept verbatim in metadata; not translated                                        |
 
 Example:
 
@@ -45,19 +45,19 @@ Welcome to **Vexy Markliff**.
 
 ## Inline constructs
 
-| Markdown | HTML | XLIFF |
-|---|---|---|
-| `*em*`, `_em_`, `**strong**`, `__strong__` | `<em>`, `<strong>` | `<mrk fs:fs="em">`, `<mrk fs:fs="strong">`; nesting allowed |
-| `` `code` `` | `<code>` | `<mrk fs:fs="code">` |
-| `[text](url "title")` | `<a href title>` | `<mrk fs:fs="a" fs:subFs="href,…">` with the title in `fs:subFs` |
-| `![alt](src)` | `<img>` | `<ph>` with `<originalData>`; the `alt` text stays in the attribute |
-| Autolinks, reference links | `<a>` | As links; reference definitions stored once in metadata |
-| `~~strike~~` | `<s>` | `<mrk fs:fs="s">` |
-| Task items `- [ ]` (plugin) | `<li>` with `<input type="checkbox">` | Checkbox as placeholder; item text as usual |
-| Footnote references (plugin) | `<sup><a>` | Nested `<mrk>` |
+| Markdown                                   | HTML                                  | XLIFF                                                               |
+| ------------------------------------------ | ------------------------------------- | ------------------------------------------------------------------- |
+| `*em*`, `_em_`, `**strong**`, `__strong__` | `<em>`, `<strong>`                    | `<mrk fs:fs="em">`, `<mrk fs:fs="strong">`; nesting allowed         |
+| `` `code` ``                               | `<code>`                              | `<mrk fs:fs="code">`                                                |
+| `[text](url "title")`                      | `<a href title>`                      | `<mrk fs:fs="a" fs:subFs="href,…">` with the title in `fs:subFs`    |
+| `![alt](src)`                              | `<img>`                               | `<ph>` with `<originalData>`; the `alt` text stays in the attribute |
+| Autolinks, reference links                 | `<a>`                                 | As links; reference definitions stored once in metadata             |
+| `~~strike~~`                               | `<s>`                                 | `<mrk fs:fs="s">`                                                   |
+| Task items `- [ ]` (plugin)                | `<li>` with `<input type="checkbox">` | Checkbox as placeholder; item text as usual                         |
+| Footnote references (plugin)               | `<sup><a>`                            | Nested `<mrk>`                                                      |
 
 !!! note
-    The original design note maps strikethrough to `<del>`. `markdown-it-py` renders `~~text~~` as `<s>text</s>`, so the marker carries `fs:fs="s"`.
+The original design note maps strikethrough to `<del>`. `markdown-it-py` renders `~~text~~` as `<s>text</s>`, so the marker carries `fs:fs="s"`.
 
 Example:
 
@@ -87,14 +87,14 @@ See [docs](https://example.com) and ![logo](logo.svg).
 
 To write Markdown, not HTML, after translation, each unit records (in `<notes>` or in extra `fs:subFs` keys):
 
-| Construct | What to record |
-|---|---|
-| Emphasis | `*` or `_`, and the marker length for strong emphasis |
-| Code fences | Fence characters (` ``` ` or `~~~`) and the info string |
-| Links | Inline or reference style; reference labels and definitions |
-| Task items | The original `[ ]` or `[x]` token and whether the box was disabled |
-| Tables | Column alignment markers (`:---`, `:---:`, `---:`) |
-| Front matter | The original serialization (YAML, TOML or JSON), verbatim |
+| Construct    | What to record                                                     |
+| ------------ | ------------------------------------------------------------------ |
+| Emphasis     | `*` or `_`, and the marker length for strong emphasis              |
+| Code fences  | Fence characters (```` ``` ```` or `~~~`) and the info string      |
+| Links        | Inline or reference style; reference labels and definitions        |
+| Task items   | The original `[ ]` or `[x]` token and whether the box was disabled |
+| Tables       | Column alignment markers (`:---`, `:---:`, `---:`)                 |
+| Front matter | The original serialization (YAML, TOML or JSON), verbatim          |
 
 ## Errors and fallbacks
 

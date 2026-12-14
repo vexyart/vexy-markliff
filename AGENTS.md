@@ -145,6 +145,7 @@ result = pipeline.process(markdown_content)
 ## Supported Formats
 
 ### Markdown Elements
+
 - CommonMark compliant base
 - Tables (GitHub Flavored Markdown)
 - Task lists
@@ -154,6 +155,7 @@ result = pipeline.process(markdown_content)
 - Raw HTML passthrough
 
 ### HTML Elements
+
 - All HTML5 structural elements
 - Text content elements (p, h1-h6, etc.)
 - Inline formatting (strong, em, a, etc.)
@@ -163,6 +165,7 @@ result = pipeline.process(markdown_content)
 - Web Components and custom elements
 
 ### XLIFF Features
+
 - XLIFF 2.1 Core compliance
 - Format Style (fs) module for attribute preservation
 - ITS 2.0 metadata support
@@ -174,11 +177,11 @@ result = pipeline.process(markdown_content)
 ## How It Works
 
 1. **Parsing**: Markdown is parsed using markdown-it-py, HTML using lxml
-2. **HTML Conversion**: Markdown is converted to HTML as intermediate format
-3. **Content Extraction**: Translatable content is identified and extracted
-4. **Structure Preservation**: Document structure is stored in skeleton files
-5. **XLIFF Generation**: Content is formatted as XLIFF 2.1 with Format Style attributes
-6. **Round-trip**: Translated XLIFF is merged with skeleton to reconstruct the original format
+1. **HTML Conversion**: Markdown is converted to HTML as intermediate format
+1. **Content Extraction**: Translatable content is identified and extracted
+1. **Structure Preservation**: Document structure is stored in skeleton files
+1. **XLIFF Generation**: Content is formatted as XLIFF 2.1 with Format Style attributes
+1. **Round-trip**: Translated XLIFF is merged with skeleton to reconstruct the original format
 
 ## Development
 
@@ -231,9 +234,9 @@ Edit pages in `src_docs/md/` and configure the site in `src_docs/mkdocs.yml`. Ke
 Contributions are welcome! Please ensure:
 
 1. All tests pass
-2. Code follows PEP 8 style guidelines
-3. Type hints are provided
-4. Documentation is updated
+1. Code follows PEP 8 style guidelines
+1. Type hints are provided
+1. Documentation is updated
 
 ## License
 
@@ -242,6 +245,7 @@ MIT License
 ## Acknowledgments
 
 Built on the XLIFF 2.1 OASIS standard and leverages:
+
 - markdown-it-py for Markdown parsing
 - lxml for XML/HTML processing
 - Fire for CLI interface

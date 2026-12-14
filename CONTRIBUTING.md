@@ -23,6 +23,7 @@ python scripts/setup-dev.py
 ```
 
 This script will:
+
 - ✅ Set up Python virtual environment with uv
 - ✅ Install all development dependencies
 - ✅ Configure pre-commit hooks
@@ -34,12 +35,14 @@ This script will:
 If you prefer manual setup:
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/your-org/vexy-markliff.git
    cd vexy-markliff
    ```
 
-2. **Set up development environment**
+1. **Set up development environment**
+
    ```bash
    # Install uv if you haven't already
    curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -50,7 +53,8 @@ If you prefer manual setup:
    uv sync --dev
    ```
 
-3. **Install pre-commit hooks**
+1. **Install pre-commit hooks**
+
    ```bash
    uv run pre-commit install
    ```
@@ -183,11 +187,12 @@ Use conventional commits:
 ### Adding a New Validation Function
 
 1. **Create the function** in `src/vexy_markliff/utils/validation.py`
-2. **Add comprehensive tests** in `tests/test_validation_comprehensive.py`
-3. **Update docstring** with examples
-4. **Run tests** to ensure coverage
+1. **Add comprehensive tests** in `tests/test_validation_comprehensive.py`
+1. **Update docstring** with examples
+1. **Run tests** to ensure coverage
 
 Example:
+
 ```python
 def validate_custom_field(value: Any, field_name: str) -> str:
     """Validate custom field input.
@@ -205,10 +210,10 @@ def validate_custom_field(value: Any, field_name: str) -> str:
 ### Adding a New Converter Method
 
 1. **Add method** to `VexyMarkliff` class in `src/vexy_markliff/core/converter.py`
-2. **Write comprehensive docstring** with examples
-3. **Add validation** and error handling
-4. **Create tests** in `tests/test_converter.py`
-5. **Update CLI** if needed in `src/vexy_markliff/cli.py`
+1. **Write comprehensive docstring** with examples
+1. **Add validation** and error handling
+1. **Create tests** in `tests/test_converter.py`
+1. **Update CLI** if needed in `src/vexy_markliff/cli.py`
 
 ### Debugging Tips
 
@@ -227,9 +232,9 @@ def validate_custom_field(value: Any, field_name: str) -> str:
 ## Code Review Process
 
 1. Ensure all tests pass and coverage is maintained
-2. Verify code follows style guidelines
-3. Check that documentation is updated
-4. Confirm backwards compatibility
-5. Review for security implications
+1. Verify code follows style guidelines
+1. Check that documentation is updated
+1. Confirm backwards compatibility
+1. Review for security implications
 
 Thank you for contributing to Vexy Markliff! 🚀

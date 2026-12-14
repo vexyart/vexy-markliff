@@ -25,12 +25,12 @@ vexy-markliff xliff2html INPUT_FILE OUTPUT_FILE
 
 Convert a Markdown file to XLIFF.
 
-| Argument or flag | Short form | Default | Meaning |
-|---|---|---|---|
-| `INPUT_FILE` | | required | Path to the Markdown file. |
-| `OUTPUT_FILE` | | required | Path to the XLIFF file to write. |
-| `--source_lang` | `-s` | `en` | Source language code. |
-| `--target_lang` | `-t` | `es` | Target language code. |
+| Argument or flag | Short form | Default  | Meaning                          |
+| ---------------- | ---------- | -------- | -------------------------------- |
+| `INPUT_FILE`     |            | required | Path to the Markdown file.       |
+| `OUTPUT_FILE`    |            | required | Path to the XLIFF file to write. |
+| `--source_lang`  | `-s`       | `en`     | Source language code.            |
+| `--target_lang`  | `-t`       | `es`     | Target language code.            |
 
 Language codes must be two lowercase ASCII letters (`en`, `de`, `fr`). Codes such as `EN`, `en-US` or `pt_BR` are rejected.
 
@@ -81,10 +81,10 @@ vexy-markliff md2xliff --help
 
 ## Exit status
 
-| Status | Meaning |
-|---|---|
-| `0` | The output file was written. |
-| `1` | The conversion failed. Validation failures print nothing; parse errors log to standard error. |
+| Status | Meaning                                                                                       |
+| ------ | --------------------------------------------------------------------------------------------- |
+| `0`    | The output file was written.                                                                  |
+| `1`    | The conversion failed. Validation failures print nothing; parse errors log to standard error. |
 
 !!! note "Reading other XLIFF files"
-    `xliff2md` and `xliff2html` look for `<trans-unit>` elements in the `urn:oasis:names:tc:xliff:document:2.1` namespace. A standard XLIFF 2.1 file that uses `<unit>` and `<segment>` yields no units, and the command writes an empty output file with status `0`. See [XLIFF output](output-format.md).
+`xliff2md` and `xliff2html` look for `<trans-unit>` elements in the `urn:oasis:names:tc:xliff:document:2.1` namespace. A standard XLIFF 2.1 file that uses `<unit>` and `<segment>` yields no units, and the command writes an empty output file with status `0`. See [XLIFF output](output-format.md).

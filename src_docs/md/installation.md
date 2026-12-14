@@ -18,21 +18,27 @@ The PyPI package name is `vexy-markliff`; the import name is `vexy_markliff`.
 
 === "uv"
 
-    ```bash
-    uv pip install vexy-markliff
-    ```
+````
+```bash
+uv pip install vexy-markliff
+```
+````
 
 === "uv project"
 
-    ```bash
-    uv add vexy-markliff
-    ```
+````
+```bash
+uv add vexy-markliff
+```
+````
 
 === "pip"
 
-    ```bash
-    python -m pip install vexy-markliff
-    ```
+````
+```bash
+python -m pip install vexy-markliff
+```
+````
 
 To run the CLI once without installing it into an environment:
 
@@ -44,16 +50,16 @@ uvx vexy-markliff --help
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-markliff.git
-    cd vexy-markliff
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-markliff.git
+   cd vexy-markliff
+   ```
 
-2. Install the package in editable mode with the test extras:
+1. Install the package in editable mode with the test extras:
 
-    ```bash
-    uv pip install -e ".[test]"
-    ```
+   ```bash
+   uv pip install -e ".[test]"
+   ```
 
 The version number comes from the latest Git tag through `hatch-vcs`. A commit after the `v1.3.1` tag builds as a development version such as `1.3.2.dev0+g1831c684d`; a tagged commit builds as the plain tag version.
 
@@ -61,19 +67,19 @@ The version number comes from the latest Git tag through `hatch-vcs`. A commit a
 
 1. Print the package version:
 
-    ```bash
-    python -c "import vexy_markliff; print(vexy_markliff.__version__)"
-    ```
+   ```bash
+   python -c "import vexy_markliff; print(vexy_markliff.__version__)"
+   ```
 
-    If the version file has not been generated (for example, when you run from a source tree that was never built or installed), this prints `unknown`.
+   If the version file has not been generated (for example, when you run from a source tree that was never built or installed), this prints `unknown`.
 
-2. List the CLI commands:
+1. List the CLI commands:
 
-    ```bash
-    vexy-markliff --help
-    ```
+   ```bash
+   vexy-markliff --help
+   ```
 
-    Fire prints the command group with `md2xliff`, `html2xliff`, `xliff2md` and `xliff2html`.
+   Fire prints the command group with `md2xliff`, `html2xliff`, `xliff2md` and `xliff2html`.
 
 ## Uninstall
 

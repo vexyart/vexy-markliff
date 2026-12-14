@@ -11,47 +11,47 @@ This page takes one Markdown file to XLIFF and back, first with the CLI and then
 
 1. Create a file named `guide.md`:
 
-    ````markdown
-    # Guide
+   ````markdown
+   # Guide
 
-    Save & quit with <kbd>Ctrl</kbd>+Q.
+   Save & quit with <kbd>Ctrl</kbd>+Q.
 
-    ```python
-    print("hi")
-    ```
-    ````
+   ```python
+   print("hi")
+   ```
+   ````
 
-2. Convert it, with English as the source language and German as the target language:
+1. Convert it, with English as the source language and German as the target language:
 
-    ```bash
-    vexy-markliff md2xliff guide.md out/guide.xlf --source_lang=en --target_lang=de
-    ```
+   ```bash
+   vexy-markliff md2xliff guide.md out/guide.xlf --source_lang=en --target_lang=de
+   ```
 
-    The command prints nothing and exits with status `0`. It creates the `out/` directory if it does not exist.
+   The command prints nothing and exits with status `0`. It creates the `out/` directory if it does not exist.
 
-3. Open `out/guide.xlf`:
+1. Open `out/guide.xlf`:
 
-    ```xml
-    <xliff version="2.1" xmlns="urn:oasis:names:tc:xliff:document:2.1">
-      <file id="file_1" source-language="en" target-language="de">
-        <trans-unit id="unit_1" state="new">
-          <source>Guide</source>
-        </trans-unit>
-        <trans-unit id="unit_2" state="new">
-          <source>Save &amp; quit with</source>
-        </trans-unit>
-        <trans-unit id="unit_3" state="new">
-          <source>Ctrl</source>
-        </trans-unit>
-        <trans-unit id="unit_4" state="new">
-          <source>+Q.</source>
-        </trans-unit>
-        <trans-unit id="unit_5" state="new">
-          <source>print("hi")</source>
-        </trans-unit>
-      </file>
-    </xliff>
-    ```
+   ```xml
+   <xliff version="2.1" xmlns="urn:oasis:names:tc:xliff:document:2.1">
+     <file id="file_1" source-language="en" target-language="de">
+       <trans-unit id="unit_1" state="new">
+         <source>Guide</source>
+       </trans-unit>
+       <trans-unit id="unit_2" state="new">
+         <source>Save &amp; quit with</source>
+       </trans-unit>
+       <trans-unit id="unit_3" state="new">
+         <source>Ctrl</source>
+       </trans-unit>
+       <trans-unit id="unit_4" state="new">
+         <source>+Q.</source>
+       </trans-unit>
+       <trans-unit id="unit_5" state="new">
+         <source>print("hi")</source>
+       </trans-unit>
+     </file>
+   </xliff>
+   ```
 
 What happened:
 

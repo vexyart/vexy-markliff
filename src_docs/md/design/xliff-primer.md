@@ -9,24 +9,24 @@ This page summarizes the parts of XLIFF 2.1 that the `vexy-markliff` design reli
 An XLIFF workflow is a round trip:
 
 1. An **extractor** reads the original document, separates translatable text from structure, and writes an XLIFF file plus, optionally, a skeleton.
-2. Translators fill in `<target>` elements in a CAT tool, which protects the inline codes.
-3. A **merger** puts the translated text back into the structure and writes the translated document.
+1. Translators fill in `<target>` elements in a CAT tool, which protects the inline codes.
+1. A **merger** puts the translated text back into the structure and writes the translated document.
 
 The XLIFF file is a bitext: source and translation side by side, organized into units.
 
 ## Core structure
 
-| Element | Role |
-|---|---|
-| `<xliff>` | Root. Attributes `version` (`2.1`), `srcLang` (required) and `trgLang` (required once any `<target>` exists). Namespace `urn:oasis:names:tc:xliff:document:2.0`. |
-| `<file>` | Everything extracted from one original document. `id` is required; `original` names the source file. |
-| `<skeleton>` | The non-translatable remainder of the original, embedded or referenced with `href`. |
-| `<group>` | Optional container for units that mirror nested structure, for example a list. |
-| `<unit>` | One logical block of text, such as a paragraph, heading or list item. Tools must not change the unit structure. |
-| `<segment>` | One source/target pair inside a unit. A unit can hold several segments, for example one per sentence. Segmentation may change during translation. |
-| `<source>`, `<target>` | The text, including inline codes. |
-| `<notes>` / `<note>` | Comments for translators. |
-| `<originalData>` / `<data>` | The original markup that inline codes refer to. |
+| Element                     | Role                                                                                                                                                             |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<xliff>`                   | Root. Attributes `version` (`2.1`), `srcLang` (required) and `trgLang` (required once any `<target>` exists). Namespace `urn:oasis:names:tc:xliff:document:2.0`. |
+| `<file>`                    | Everything extracted from one original document. `id` is required; `original` names the source file.                                                             |
+| `<skeleton>`                | The non-translatable remainder of the original, embedded or referenced with `href`.                                                                              |
+| `<group>`                   | Optional container for units that mirror nested structure, for example a list.                                                                                   |
+| `<unit>`                    | One logical block of text, such as a paragraph, heading or list item. Tools must not change the unit structure.                                                  |
+| `<segment>`                 | One source/target pair inside a unit. A unit can hold several segments, for example one per sentence. Segmentation may change during translation.                |
+| `<source>`, `<target>`      | The text, including inline codes.                                                                                                                                |
+| `<notes>` / `<note>`        | Comments for translators.                                                                                                                                        |
+| `<originalData>` / `<data>` | The original markup that inline codes refer to.                                                                                                                  |
 
 The split between a fixed `<unit>` structure and flexible `<segment>` boundaries is what lets a merger rebuild the document reliably while still allowing sentence-level translation.
 
@@ -34,11 +34,11 @@ The split between a fixed `<unit>` structure and flexible `<segment>` boundaries
 
 XLIFF 1.2 used `<bpt>`, `<ept>`, `<ph>` and `<it>`. XLIFF 2.x replaces them with three elements:
 
-| Element | Purpose | Content | Typical HTML or Markdown |
-|---|---|---|---|
-| `<ph>` | Placeholder for a standalone code | Empty, e.g. `<ph id="1" dataRef="d1"/>` | `<img>`, `<br>`, `<hr>`, Markdown `---` |
-| `<pc>` | Paired code around text | Text and nested codes | `<b>…</b>`, `<a href="…">…</a>`, `**bold**` |
-| `<mrk>` | Annotation of a span | Text and nested codes | `translate="no"`, terminology |
+| Element | Purpose                           | Content                                 | Typical HTML or Markdown                    |
+| ------- | --------------------------------- | --------------------------------------- | ------------------------------------------- |
+| `<ph>`  | Placeholder for a standalone code | Empty, e.g. `<ph id="1" dataRef="d1"/>` | `<img>`, `<br>`, `<hr>`, Markdown `---`     |
+| `<pc>`  | Paired code around text           | Text and nested codes                   | `<b>…</b>`, `<a href="…">…</a>`, `**bold**` |
+| `<mrk>` | Annotation of a span              | Text and nested codes                   | `translate="no"`, terminology               |
 
 `vexy-markliff` deliberately uses `<mrk>` with Format Style attributes for inline HTML elements, and `<ph>` for void elements. It does not use `<pc>` or `dataRefStart`/`dataRefEnd`. See [HTML mapping rules](html-rules.md).
 
@@ -55,12 +55,12 @@ The design uses these attributes as the record of the original markup on `<unit>
 
 ITS 2.0 is a W3C Recommendation for localization metadata in XML and HTML. XLIFF 2.1 maps several of its data categories:
 
-| ITS data category | In HTML | In XLIFF 2.1 |
-|---|---|---|
-| Translate | `translate="no"` | Block level: `translate="no"` on `<unit>`. Inline: `<mrk translate="no">`. |
-| Preserve Space | `xml:space="preserve"`, `<pre>` | `xml:space="preserve"` on the unit |
-| Localization Note | ITS note markup | `<note>` inside the unit's `<notes>` |
-| Terminology, Allowed Characters, Storage Size | ITS attributes | Carried through to the matching XLIFF modules |
+| ITS data category                             | In HTML                         | In XLIFF 2.1                                                               |
+| --------------------------------------------- | ------------------------------- | -------------------------------------------------------------------------- |
+| Translate                                     | `translate="no"`                | Block level: `translate="no"` on `<unit>`. Inline: `<mrk translate="no">`. |
+| Preserve Space                                | `xml:space="preserve"`, `<pre>` | `xml:space="preserve"` on the unit                                         |
+| Localization Note                             | ITS note markup                 | `<note>` inside the unit's `<notes>`                                       |
+| Terminology, Allowed Characters, Storage Size | ITS attributes                  | Carried through to the matching XLIFF modules                              |
 
 ## Worked example
 

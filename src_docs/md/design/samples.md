@@ -2,12 +2,12 @@
 
 The same passage, the opening of Franz Kafka's *Die Verwandlung* in German with an English translation, stored in four localization formats. Use them to compare how each format pairs source and target text, and as test input when you work on readers for other formats.
 
-| File | Format | Source/target pairing |
-|---|---|---|
-| [`609-samsa.xlf.xml`](../609-samsa.xlf.xml) | XLIFF 2 | `<unit>` per paragraph, `<segment>` per sentence, `<source>` and `<target>` |
-| [`610-samsa.po.txt`](../610-samsa.po.txt) | GNU gettext PO | `msgid` (German) and `msgstr` (English) per sentence |
-| [`611-samsa.ts.xml`](../611-samsa.ts.xml) | Qt Linguist TS | `<message>` with `<source>` and `<translation>` inside a `<context>` |
-| [`612-samsa.resx.xml`](../612-samsa.resx.xml) | .NET RESX | `<data>` per sentence; English in `<value>`, German in `<comment>` |
+| File                                          | Format         | Source/target pairing                                                       |
+| --------------------------------------------- | -------------- | --------------------------------------------------------------------------- |
+| [`609-samsa.xlf.xml`](../609-samsa.xlf.xml)   | XLIFF 2        | `<unit>` per paragraph, `<segment>` per sentence, `<source>` and `<target>` |
+| [`610-samsa.po.txt`](../610-samsa.po.txt)     | GNU gettext PO | `msgid` (German) and `msgstr` (English) per sentence                        |
+| [`611-samsa.ts.xml`](../611-samsa.ts.xml)     | Qt Linguist TS | `<message>` with `<source>` and `<translation>` inside a `<context>`        |
+| [`612-samsa.resx.xml`](../612-samsa.resx.xml) | .NET RESX      | `<data>` per sentence; English in `<value>`, German in `<comment>`          |
 
 The files carry `.xml` and `.txt` extensions so that a browser displays them instead of downloading them.
 

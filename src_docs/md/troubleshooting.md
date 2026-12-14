@@ -11,17 +11,17 @@ The CLI catches every exception and calls `sys.exit(1)`. Validation failures hap
 
 1. **The input file does not exist.** The path is relative to the current directory.
 
-    ```bash
-    ls -l guide.md
-    ```
+   ```bash
+   ls -l guide.md
+   ```
 
-2. **A language code is invalid.** Codes must be two lowercase ASCII letters. `EN`, `en-US`, `pt_BR` and `deu` all fail.
+1. **A language code is invalid.** Codes must be two lowercase ASCII letters. `EN`, `en-US`, `pt_BR` and `deu` all fail.
 
-    ```bash
-    vexy-markliff md2xliff guide.md guide.xlf --source_lang=en --target_lang=de
-    ```
+   ```bash
+   vexy-markliff md2xliff guide.md guide.xlf --source_lang=en --target_lang=de
+   ```
 
-3. **The input is empty or contains only whitespace.**
+1. **The input is empty or contains only whitespace.**
 
 To see the actual exception, call the converter from Python, where it is not swallowed:
 
