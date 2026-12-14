@@ -1098,16 +1098,22 @@
 <h2 id="markdown-to-xliff-step-by-step">Markdown to XLIFF, step by step<a aria-label="Permanent link" class="headerlink" href="#markdown-to-xliff-step-by-step" title="Permanent link">&para;</a></h2>
 <p>Take <code>"# Hello\n\nThis is **bold** text.\n"</code> with <code>source_lang="en"</code> and <code>target_lang="fr"</code>.</p>
 <ol>
-<li><strong>Entry.</strong> <code>VexyMarkliff.markdown_to_xliff</code> in <code>__init__.py</code> imports <code>core.converter.VexyMarkliff</code> on first use and forwards the call.</li>
-<li><strong>Validation.</strong> The core converter rejects empty content and checks both language codes with <code>utils.validate_language_code</code>.</li>
+<li>
+<p><strong>Entry.</strong> <code>VexyMarkliff.markdown_to_xliff</code> in <code>__init__.py</code> imports <code>core.converter.VexyMarkliff</code> on first use and forwards the call.</p>
+</li>
+<li>
+<p><strong>Validation.</strong> The core converter rejects empty content and checks both language codes with <code>utils.validate_language_code</code>.</p>
+</li>
 <li>
 <p><strong>Markdown rendering.</strong> <code>MarkdownParser.parse</code> renders with <code>markdown-it-py</code> (CommonMark preset, <code>html</code> and <code>breaks</code> on, <code>table</code> and <code>strikethrough</code> enabled):</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Hello<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This is <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>bold<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> text.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 </code></pre></div>
-</li>
-<li>
-<p><strong>HTML parsing.</strong> <code>HTMLParser.parse</code> calls <code>lxml.html.fromstring</code>, which wraps the two top-level elements in a <code>&lt;div&gt;</code>. <code>_extract_segments</code> walks the tree and yields:</p>
+<ol>
+<li><strong>HTML parsing.</strong> <code>HTMLParser.parse</code> calls <code>lxml.html.fromstring</code>, which wraps the two top-level elements in a <code>&lt;div&gt;</code>. <code>_extract_segments</code> walks the tree and yields:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">[</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="p">{</span><span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Hello"</span><span class="p">,</span> <span class="s2">"translatable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"element"</span><span class="p">:</span> <span class="s2">"h1"</span><span class="p">},</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="p">{</span><span class="s2">"content"</span><span class="p">:</span> <span class="s2">"This is"</span><span class="p">,</span> <span class="s2">"translatable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"element"</span><span class="p">:</span> <span class="s2">"p"</span><span class="p">},</span>
@@ -1115,11 +1121,13 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="p">{</span><span class="s2">"content"</span><span class="p">:</span> <span class="s2">"text."</span><span class="p">,</span> <span class="s2">"translatable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"element"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">},</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">]</span>
 </code></pre></div>
-</li>
+<ol>
 <li>
 <p><strong>Model building.</strong> <code>XLIFFDocument(source_lang="en", target_lang="fr", content=...)</code> creates one <code>XLIFFFile</code> with id <code>file_1</code> and a <code>TranslationUnit</code> per segment (<code>unit_1</code> … <code>unit_4</code>, state <code>new</code>).</p>
 </li>
-<li><strong>Serialization.</strong> <code>XLIFFDocument.to_xml()</code> builds the <code>&lt;xliff&gt;</code> tree with <code>lxml.etree</code> and returns a pretty-printed string.</li>
+<li>
+<p><strong>Serialization.</strong> <code>XLIFFDocument.to_xml()</code> builds the <code>&lt;xliff&gt;</code> tree with <code>lxml.etree</code> and returns a pretty-printed string.</p>
+</li>
 </ol>
 <p>The <code>element</code> names collected in step 4 are not written to the XLIFF; the models have no field for them.</p>
 <h2 id="xliff-back-to-text">XLIFF back to text<a aria-label="Permanent link" class="headerlink" href="#xliff-back-to-text" title="Permanent link">&para;</a></h2>

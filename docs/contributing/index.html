@@ -1107,24 +1107,22 @@
 </ul>
 <h2 id="set-up-a-development-environment">Set up a development environment<a aria-label="Permanent link" class="headerlink" href="#set-up-a-development-environment" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository and enter it:</p>
+<li>Clone the repository and enter it:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-markliff.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-markliff
 </code></pre></div>
-</li>
-<li>
-<p>Install the package in editable mode with the development and test extras:</p>
+<ol>
+<li>Install the package in editable mode with the development and test extras:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,test]"</span>
 </code></pre></div>
 <p>The <code>dev</code> extra installs <code>pre-commit</code>, <code>ruff</code>, <code>mypy</code>, <code>absolufy-imports</code>, <code>pyupgrade</code> and <code>isort</code>. The <code>test</code> extra installs <code>pytest</code>, <code>pytest-cov</code> and <code>coverage</code>.</p>
-</li>
-<li>
-<p>Optionally install the Git hooks defined in <code>.pre-commit-config.yaml</code> (whitespace and YAML/TOML checks, <code>ruff</code>, <code>ruff-format</code>, <code>mypy</code>):</p>
+<ol>
+<li>Optionally install the Git hooks defined in <code>.pre-commit-config.yaml</code> (whitespace and YAML/TOML checks, <code>ruff</code>, <code>ruff-format</code>, <code>mypy</code>):</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pre-commit<span class="w"> </span>install
 </code></pre></div>
-</li>
-</ol>
 <h2 id="run-the-tests">Run the tests<a aria-label="Permanent link" class="headerlink" href="#run-the-tests" title="Permanent link">&para;</a></h2>
 <p>The test suite is in <code>tests/</code> and runs in well under a second.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--with<span class="w"> </span>pytest<span class="w"> </span>pytest<span class="w"> </span>-q
@@ -1148,19 +1146,21 @@
 <h2 id="write-documentation">Write documentation<a aria-label="Permanent link" class="headerlink" href="#write-documentation" title="Permanent link">&para;</a></h2>
 <p>The documentation source is in <code>src_docs/md/</code>; the configuration is <code>src_docs/mkdocs.yml</code>. <code>docs/</code> holds the generated site that GitHub Pages serves, so do not edit it by hand.</p>
 <ol>
-<li>Edit or add Markdown files in <code>src_docs/md/</code>. Add new pages to the <code>nav</code> list in <code>src_docs/mkdocs.yml</code>.</li>
+<li>
+<p>Edit or add Markdown files in <code>src_docs/md/</code>. Add new pages to the <code>nav</code> list in <code>src_docs/mkdocs.yml</code>.</p>
+</li>
 <li>
 <p>Preview the site:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>src_docs/build.sh<span class="w"> </span>serve
 </code></pre></div>
 <p>The site is served at <code>http://127.0.0.1:8000</code>.</p>
-</li>
-<li>
-<p>Build it in strict mode, which fails on any warning such as a broken link:</p>
+<ol>
+<li>Build it in strict mode, which fails on any warning such as a broken link:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>src_docs/build.sh
 </code></pre></div>
-</li>
-</ol>
 <p>The <code>Docs</code> GitHub workflow runs the same build on every push to <code>main</code> that touches <code>src_docs/</code> and commits the result to <code>docs/</code>.</p>
 <h2 id="release">Release<a aria-label="Permanent link" class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
 <p>Run <code>./publish.sh</code> to request the next patch release, or pass an explicit tag such as <code>./publish.sh v1.4.0</code>. The script dispatches <code>release.yml</code> on the remote default branch. Pushing a <code>vX.Y.Z</code> tag also triggers the workflow.</p>

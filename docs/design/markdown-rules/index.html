@@ -1081,8 +1081,8 @@
 <h1 id="markdown-mapping-rules">Markdown mapping rules<a aria-label="Permanent link" class="headerlink" href="#markdown-mapping-rules" title="Permanent link">&para;</a></h1>
 <div class="admonition warning">
 <p class="admonition-title">Specification</p>
-<p>These rules describe the planned behaviour. Version 1.3 renders Markdown to HTML and extracts plain text nodes; it records no round-trip metadata.</p>
 </div>
+<p>These rules describe the planned behaviour. Version 1.3 renders Markdown to HTML and extracts plain text nodes; it records no round-trip metadata.</p>
 <p>Markdown is never mapped to XLIFF directly. It is rendered to HTML first, and the HTML goes through the <a href="../html-rules/">HTML mapping rules</a>. This keeps one set of extraction rules for both input formats. What Markdown adds is metadata: the information needed to write Markdown, not just HTML, after translation.</p>
 <h2 id="pipeline">Pipeline<a aria-label="Permanent link" class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <ol>
@@ -1217,8 +1217,8 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The original design note maps strikethrough to <code>&lt;del&gt;</code>. <code>markdown-it-py</code> renders <code>~~text~~</code> as <code>&lt;s&gt;text&lt;/s&gt;</code>, so the marker carries <code>fs:fs="s"</code>.</p>
 </div>
+<p>The original design note maps strikethrough to <code>&lt;del&gt;</code>. <code>markdown-it-py</code> renders <code>~~text~~</code> as <code>&lt;s&gt;text&lt;/s&gt;</code>, so the marker carries <code>fs:fs="s"</code>.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>See [<span class="nt">docs</span>](<span class="na">https://example.com</span>) and ![<span class="nt">logo</span>](<span class="na">logo.svg</span>).
 </code></pre></div>

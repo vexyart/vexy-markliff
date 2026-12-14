@@ -1063,8 +1063,8 @@
 </ul>
 <h2 id="convert-markdown-to-xliff">Convert Markdown to XLIFF<a aria-label="Permanent link" class="headerlink" href="#convert-markdown-to-xliff" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Create a file named <code>guide.md</code>:</p>
+<li>Create a file named <code>guide.md</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gh"># Guide</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Save &amp; quit with &lt;kbd&gt;Ctrl&lt;/kbd&gt;+Q.
@@ -1073,15 +1073,15 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"hi"</span><span class="p">)</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="sb">```</span>
 </code></pre></div>
-</li>
-<li>
-<p>Convert it, with English as the source language and German as the target language:</p>
+<ol>
+<li>Convert it, with English as the source language and German as the target language:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vexy-markliff<span class="w"> </span>md2xliff<span class="w"> </span>guide.md<span class="w"> </span>out/guide.xlf<span class="w"> </span>--source_lang<span class="o">=</span>en<span class="w"> </span>--target_lang<span class="o">=</span>de
 </code></pre></div>
 <p>The command prints nothing and exits with status <code>0</code>. It creates the <code>out/</code> directory if it does not exist.</p>
-</li>
-<li>
-<p>Open <code>out/guide.xlf</code>:</p>
+<ol>
+<li>Open <code>out/guide.xlf</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">&lt;xliff</span><span class="w"> </span><span class="na">version=</span><span class="s">"2.1"</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"urn:oasis:names:tc:xliff:document:2.1"</span><span class="nt">&gt;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">&lt;file</span><span class="w"> </span><span class="na">id=</span><span class="s">"file_1"</span><span class="w"> </span><span class="na">source-language=</span><span class="s">"en"</span><span class="w"> </span><span class="na">target-language=</span><span class="s">"de"</span><span class="nt">&gt;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">&lt;trans-unit</span><span class="w"> </span><span class="na">id=</span><span class="s">"unit_1"</span><span class="w"> </span><span class="na">state=</span><span class="s">"new"</span><span class="nt">&gt;</span>
@@ -1102,8 +1102,6 @@
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">  </span><span class="nt">&lt;/file&gt;</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="nt">&lt;/xliff&gt;</span>
 </code></pre></div>
-</li>
-</ol>
 <p>What happened:</p>
 <ul>
 <li><code>markdown-it-py</code> rendered the Markdown to HTML. The raw <code>&lt;kbd&gt;</code> tag passed through because HTML is enabled in the renderer.</li>
